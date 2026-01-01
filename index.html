@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>元素周期表与原子结构</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-glow">⚛</span>
+        <h1>化学实验室</h1>
+        <div class="subtitle">元素周期表 · 原子结构 · 离子转换</div>
+      </div>
+      <div class="controls">
+        <div class="control-group">
+          <label>离子状态</label>
+          <div class="segmented">
+            <button type="button" class="seg-btn active" data-ion="neutral">中性</button>
+            <button type="button" class="seg-btn" data-ion="cation">阳离子</button>
+            <button type="button" class="seg-btn" data-ion="anion">阴离子</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>着色模式</label>
+          <div class="segmented">
+            <button type="button" class="seg-btn active" data-color="group">族/性质</button>
+            <button type="button" class="seg-btn" data-color="block">s/p/d/f 区块</button>
+          </div>
+        </div>
+        <div class="control-group" id="chargeGroup">
+          <label>电荷数</label>
+          <div class="stepper">
+            <button type="button" id="chargeDec" class="step-btn">−</button>
+            <div id="chargeValue" class="step-value">0</div>
+            <button type="button" id="chargeInc" class="step-btn">+</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>搜索元素</label>
+          <input id="search" class="search" type="text" placeholder="按名称或符号搜索">
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="table-panel">
+        <div class="table-toolbar">
+          <div class="legend">
+            <span class="pill pill-s">s区</span>
+            <span class="pill pill-p">p区</span>
+            <span class="pill pill-d">d区</span>
+            <span class="pill pill-f">f区</span>
+          </div>
+          <div class="hint">点击任意元素以查看结构示意图</div>
+        </div>
+        <div id="periodic-container" class="periodic-grid"></div>
+      </section>
+
+      <aside id="details" class="details-panel">
+        <div class="details-header">
+          <div class="atom-title">
+            <div class="symbol" id="detailSymbol">—</div>
+            <div class="meta">
+              <div class="name" id="detailName">请选择元素</div>
+              <div class="number" id="detailNumber">#</div>
+            </div>
+          </div>
+          <div class="ion-state">
+            <span id="ionLabel">中性原子</span>
+          </div>
+        </div>
+        <div class="diagram-wrapper">
+          <svg id="particleDiagram" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="info">
+          <div class="info-row">
+            <span class="key">电子排布</span>
+            <span class="val" id="detailEC">—</span>
+          </div>
+          <div class="info-row">
+            <span class="key">壳层分布</span>
+            <span class="val" id="detailShells">—</span>
+          </div>
+          <div class="info-row">
+            <span class="key">价电子</span>
+            <span class="val" id="detailValence">—</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <div class="loader-text">正在加载化学数据…</div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
